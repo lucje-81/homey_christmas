@@ -1,0 +1,651 @@
+{
+  "id": "com.lichteffecten.homey",
+  "version": "1.0.3",
+  "compatibility": ">=8.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Light Effects",
+    "nl": "Licht Effecten"
+  },
+  "description": {
+    "en": "Breathe, blink, fade between colours and random colour effects for your existing lights",
+    "nl": "Ademen, knipperen, wisselen tussen kleuren en willekeurige kleureffecten voor je bestaande lampen"
+  },
+  "category": [
+    "lights"
+  ],
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#B3121E",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Eigen app",
+    "email": "noreply@example.com"
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "two_color",
+        "title": {
+          "en": "Fade between two colours",
+          "nl": "Zacht wisselen tussen twee kleuren"
+        },
+        "titleFormatted": {
+          "en": "Let [[target]] fade between [[color1]] and [[color2]]: [[fade]] s fade, [[hold]] s hold, from [[min]] to [[max]], [[mode]]",
+          "nl": "Laat [[target]] wisselen tussen [[color1]] en [[color2]]: [[fade]] s faden, [[hold]] s vasthouden, van [[min]] tot [[max]], [[mode]]"
+        },
+        "hint": {
+          "en": "Lights brighten, hold, dim down, switch colour while dark, and brighten again. Runs until stopped.",
+          "nl": "Lampen lichten op, blijven even branden, dimmen, wisselen van kleur als ze donker zijn en lichten weer op. Loopt door tot je het stopt."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "color",
+            "name": "color1"
+          },
+          {
+            "type": "color",
+            "name": "color2"
+          },
+          {
+            "type": "number",
+            "name": "fade",
+            "min": 0.5,
+            "max": 120,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Fade (s)",
+              "nl": "Fade (s)"
+            }
+          },
+          {
+            "type": "number",
+            "name": "hold",
+            "min": 0,
+            "max": 600,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Hold (s)",
+              "nl": "Vasthouden (s)"
+            }
+          },
+          {
+            "type": "range",
+            "name": "min",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "range",
+            "name": "max",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              {
+                "id": "sync",
+                "label": {
+                  "en": "all lights the same",
+                  "nl": "alle lampen gelijk"
+                }
+              },
+              {
+                "id": "alternate",
+                "label": {
+                  "en": "lights alternating",
+                  "nl": "lampen om-en-om"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "breathe",
+        "title": {
+          "en": "Breathe (slowly dim and brighten)",
+          "nl": "Ademen (langzaam dimmen en oplichten)"
+        },
+        "titleFormatted": {
+          "en": "Let [[target]] breathe in [[color]] from [[min]] to [[max]]: [[fade]] s fade, [[hold]] s hold",
+          "nl": "Laat [[target]] ademen in [[color]] van [[min]] tot [[max]]: [[fade]] s faden, [[hold]] s vasthouden"
+        },
+        "hint": {
+          "en": "Lights without colour support ignore the colour. Runs until stopped.",
+          "nl": "Lampen zonder kleur negeren de kleur. Loopt door tot je het stopt."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "color",
+            "name": "color"
+          },
+          {
+            "type": "range",
+            "name": "min",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "range",
+            "name": "max",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "number",
+            "name": "fade",
+            "min": 0.5,
+            "max": 120,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Fade (s)",
+              "nl": "Fade (s)"
+            }
+          },
+          {
+            "type": "number",
+            "name": "hold",
+            "min": 0,
+            "max": 600,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Hold (s)",
+              "nl": "Vasthouden (s)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cycle",
+        "title": {
+          "en": "Cycle through colours",
+          "nl": "Door een reeks kleuren lopen"
+        },
+        "titleFormatted": {
+          "en": "Let [[target]] cycle through [[palette]] at [[dim]]: [[fade]] s transition, [[hold]] s hold, [[style]], [[mode]]",
+          "nl": "Laat [[target]] door [[palette]] lopen op [[dim]]: [[fade]] s overgang, [[hold]] s vasthouden, [[style]], [[mode]]"
+        },
+        "hint": {
+          "en": "Colours separated by commas, e.g. red, green, white, gold or #FF0000, #00FF00.",
+          "nl": "Kleuren gescheiden door komma's, bv. rood, groen, wit, goud of #FF0000, #00FF00."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "text",
+            "name": "palette",
+            "placeholder": {
+              "en": "red, green, white",
+              "nl": "rood, groen, wit"
+            }
+          },
+          {
+            "type": "range",
+            "name": "dim",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "number",
+            "name": "fade",
+            "min": 0,
+            "max": 120,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Transition (s)",
+              "nl": "Overgang (s)"
+            }
+          },
+          {
+            "type": "number",
+            "name": "hold",
+            "min": 0,
+            "max": 600,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Hold (s)",
+              "nl": "Vasthouden (s)"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "style",
+            "values": [
+              {
+                "id": "dark",
+                "label": {
+                  "en": "via dark",
+                  "nl": "via donker"
+                }
+              },
+              {
+                "id": "direct",
+                "label": {
+                  "en": "directly",
+                  "nl": "rechtstreeks"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              {
+                "id": "sync",
+                "label": {
+                  "en": "all lights the same",
+                  "nl": "alle lampen gelijk"
+                }
+              },
+              {
+                "id": "alternate",
+                "label": {
+                  "en": "lights alternating",
+                  "nl": "lampen om-en-om"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "blink",
+        "title": {
+          "en": "Blink",
+          "nl": "Knipperen"
+        },
+        "titleFormatted": {
+          "en": "Let [[target]] blink [[count]] times in [[color]] at [[dim]], [[on]] s on / [[off]] s off, then [[after]]",
+          "nl": "Laat [[target]] [[count]] keer knipperen in [[color]] op [[dim]], [[on]] s aan / [[off]] s uit, daarna [[after]]"
+        },
+        "hint": {
+          "en": "Count 0 = keep blinking until stopped.",
+          "nl": "Aantal 0 = blijven knipperen tot je het stopt."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "number",
+            "name": "count",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "placeholder": {
+              "en": "Count (0 = endless)",
+              "nl": "Aantal (0 = eindeloos)"
+            }
+          },
+          {
+            "type": "color",
+            "name": "color"
+          },
+          {
+            "type": "range",
+            "name": "dim",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "number",
+            "name": "on",
+            "min": 0.2,
+            "max": 60,
+            "step": 0.1,
+            "placeholder": {
+              "en": "On (s)",
+              "nl": "Aan (s)"
+            }
+          },
+          {
+            "type": "number",
+            "name": "off",
+            "min": 0.2,
+            "max": 60,
+            "step": 0.1,
+            "placeholder": {
+              "en": "Off (s)",
+              "nl": "Uit (s)"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "after",
+            "values": [
+              {
+                "id": "restore",
+                "label": {
+                  "en": "restore previous state",
+                  "nl": "vorige toestand herstellen"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "turn off",
+                  "nl": "uitzetten"
+                }
+              },
+              {
+                "id": "on",
+                "label": {
+                  "en": "leave on",
+                  "nl": "aan laten"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "random",
+        "title": {
+          "en": "Random colours",
+          "nl": "Willekeurige kleuren"
+        },
+        "titleFormatted": {
+          "en": "Let [[target]] change to a random colour every [[interval]] s with [[transition]] s transition at [[dim]], [[mode]]",
+          "nl": "Laat [[target]] elke [[interval]] s willekeurig van kleur veranderen met [[transition]] s overgang op [[dim]], [[mode]]"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "number",
+            "name": "interval",
+            "min": 0.5,
+            "max": 3600,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Every (s)",
+              "nl": "Elke (s)"
+            }
+          },
+          {
+            "type": "number",
+            "name": "transition",
+            "min": 0,
+            "max": 120,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Transition (s)",
+              "nl": "Overgang (s)"
+            }
+          },
+          {
+            "type": "range",
+            "name": "dim",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              {
+                "id": "each",
+                "label": {
+                  "en": "every light its own colour",
+                  "nl": "elke lamp een eigen kleur"
+                }
+              },
+              {
+                "id": "sync",
+                "label": {
+                  "en": "all lights the same",
+                  "nl": "alle lampen gelijk"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_color",
+        "title": {
+          "en": "Set colour (stops effect)",
+          "nl": "Kleur instellen (stopt effect)"
+        },
+        "titleFormatted": {
+          "en": "Set [[target]] to [[color]] at [[dim]] with [[transition]] s transition",
+          "nl": "Zet [[target]] op [[color]] met helderheid [[dim]] en [[transition]] s overgang"
+        },
+        "hint": {
+          "en": "Stops a running effect on these lights first, so the colour is not overwritten.",
+          "nl": "Stopt eerst een lopend effect op deze lampen, zodat de kleur niet overschreven wordt."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "color",
+            "name": "color"
+          },
+          {
+            "type": "range",
+            "name": "dim",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "type": "number",
+            "name": "transition",
+            "min": 0,
+            "max": 120,
+            "step": 0.5,
+            "placeholder": {
+              "en": "Transition (s)",
+              "nl": "Overgang (s)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "stop",
+        "title": {
+          "en": "Stop effect",
+          "nl": "Effect stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop the effect on [[target]] and [[after]]",
+          "nl": "Stop het effect op [[target]] en [[after]]"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "after",
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "turn off",
+                  "nl": "uitzetten"
+                }
+              },
+              {
+                "id": "restore",
+                "label": {
+                  "en": "restore previous state",
+                  "nl": "vorige toestand herstellen"
+                }
+              },
+              {
+                "id": "keep",
+                "label": {
+                  "en": "leave as is",
+                  "nl": "laten zoals het is"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stop_all",
+        "title": {
+          "en": "Stop all effects",
+          "nl": "Alle effecten stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop all effects and [[after]]",
+          "nl": "Stop alle effecten en [[after]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "after",
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "turn off",
+                  "nl": "uitzetten"
+                }
+              },
+              {
+                "id": "restore",
+                "label": {
+                  "en": "restore previous state",
+                  "nl": "vorige toestand herstellen"
+                }
+              },
+              {
+                "id": "keep",
+                "label": {
+                  "en": "leave as is",
+                  "nl": "laten zoals het is"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "effect_running",
+        "title": {
+          "en": "An effect !{{is|is not}} running",
+          "nl": "Er loopt !{{een|geen}} effect"
+        },
+        "titleFormatted": {
+          "en": "An effect !{{is|is not}} running on [[target]]",
+          "nl": "Er loopt !{{een|geen}} effect op [[target]]"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "target",
+            "placeholder": {
+              "en": "Light or zone",
+              "nl": "Lamp of zone"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "stopAll": {
+      "method": "POST",
+      "path": "/stop-all"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title">Licht Effecten</h1>
+    <p class="homey-subtitle">Instellingen en lopende effecten</p>
+  </header>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend">Faden</legend>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="fadeMode">Manier van faden</label>
+      <select class="homey-form-select" id="fadeMode">
+        <option value="native">Lamp faded zelf (aanbevolen, minder verkeer)</option>
+        <option value="steps">In stappen vanuit Homey</option>
+      </select>
+      <p class="homey-form-hint" style="font-size:12px;opacity:.7">Springen je lampen in één keer naar fel/donker in plaats van te faden? Kies dan "In stappen".</p>
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="stepInterval">Tijd per stap (ms, alleen bij "In stappen")</label>
+      <input class="homey-form-input" id="stepInterval" type="number" min="150" max="5000" step="50" value="400" />
+    </div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend">Betrouwbaarheid</legend>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="minGap">Minimale pauze tussen commando's per lamp (ms)</label>
+      <input class="homey-form-input" id="minGap" type="number" min="0" max="5000" step="50" value="300" />
+      <p style="font-size:12px;opacity:.7">Verhoog dit (bv. 1000) als lampen onbereikbaar worden.</p>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="stagger">Spreiding tussen lampen (ms, 0 = uit)</label>
+      <input class="homey-form-input" id="stagger" type="number" min="0" max="2000" step="50" value="200" />
+      <p style="font-size:12px;opacity:.7">Commando's naar verschillende lampen gaan na elkaar in plaats van tegelijk. Een zone faalt daardoor als een golf op. Bij veel lampen of problemen: 300–500.</p>
+    </div>
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="verifyOff" type="checkbox" checked />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text">Na uitzetten controleren of de lamp echt uit is (en zo niet opnieuw sturen)</span>
+    </label>
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="externalOffStops" type="checkbox" checked />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text">Effect stoppen als de lamp op een andere manier wordt uitgezet</span>
+    </label>
+  </fieldset>
+
+  <button id="save" class="homey-button-primary-full">Opslaan</button>
+
+  <fieldset class="homey-form-fieldset" style="margin-top:24px">
+    <legend class="homey-form-legend">Lopende effecten</legend>
+    <div id="status">Laden…</div>
+    <button id="stopAll" class="homey-button-secondary-full" style="margin-top:12px">Alles stoppen en uitzetten</button>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset" style="margin-top:24px">
+    <legend class="homey-form-legend">Logboek (laatste meldingen)</legend>
+    <pre id="log" style="white-space:pre-wrap;font-size:11px;max-height:320px;overflow:auto;background:rgba(0,0,0,.05);padding:8px;border-radius:6px">-</pre>
+  </fieldset>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const $ = (id) => document.getElementById(id);
+
+      Homey.get('fadeMode', (e, v) => { if (v) $('fadeMode').value = v; });
+      Homey.get('stepInterval', (e, v) => { if (v) $('stepInterval').value = v; });
+      Homey.get('stagger', (e, v) => { if (v !== null && v !== undefined) $('stagger').value = v; });
+      Homey.get('minGap', (e, v) => { if (v !== null && v !== undefined) $('minGap').value = v; });
+      Homey.get('verifyOff', (e, v) => { if (v === false) $('verifyOff').checked = false; });
+      Homey.get('externalOffStops', (e, v) => { if (v === false) $('externalOffStops').checked = false; });
+
+      $('save').addEventListener('click', () => {
+        Homey.set('fadeMode', $('fadeMode').value);
+        Homey.set('stepInterval', Number($('stepInterval').value) || 400);
+        Homey.set('stagger', Math.max(0, Number($('stagger').value) || 0));
+        Homey.set('minGap', Math.max(0, Number($('minGap').value) || 0));
+        Homey.set('verifyOff', $('verifyOff').checked);
+        Homey.set('externalOffStops', $('externalOffStops').checked, (err) => {
+          if (err) return Homey.alert(err);
+          Homey.alert('Opgeslagen');
+        });
+      });
+
+      function render(data) {
+        const list = (data && data.runs) || [];
+        $('log').textContent = ((data && data.log) || []).slice().reverse().join('\n') || 'Nog geen meldingen.';
+        if (!list || list.length === 0) {
+          $('status').textContent = 'Er loopt nu geen effect.';
+          return;
+        }
+        $('status').innerHTML = list.map((r) => `<div style="margin-bottom:6px"><b>${r.effect}</b>: ${r.lights.join(', ')}</div>`).join('');
+      }
+
+      function refresh() {
+        Homey.api('GET', '/status', null, (err, data) => {
+          if (err) { $('status').textContent = String(err); return; }
+          render(data);
+        });
+      }
+
+      $('stopAll').addEventListener('click', () => {
+        Homey.api('POST', '/stop-all', { after: 'off' }, (err, data) => {
+          if (err) return Homey.alert(err);
+          render(data);
+        });
+      });
+
+      refresh();
+      setInterval(refresh, 5000);
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>
