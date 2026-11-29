@@ -77,14 +77,14 @@ class LightEffectsApp extends Homey.App {
       return this.manager.isRunning(devices.map((d) => d.id));
     });
 
-    this.log('Licht Effecten is gestart');
+    this.log(this.homey.__('started'));
   }
 
   /** Keep the last log lines so they can be shown on the settings page. */
   log(...args) {
     super.log(...args);
     const line = args.map((a) => (a instanceof Error ? a.message : String(a))).join(' ');
-    const time = new Date().toLocaleTimeString('nl-BE', { timeZone: this.homey.clock.getTimezone() });
+    const time = new Date().toLocaleTimeString(this.homey.i18n.getLanguage() === 'nl' ? 'nl-BE' : 'en-GB', { timeZone: this.homey.clock.getTimezone() });
     if (!this.recentLog) this.recentLog = [];
     this.recentLog.push(`${time}  ${line}`);
     if (this.recentLog.length > 60) this.recentLog.shift();
@@ -110,7 +110,7 @@ class LightEffectsApp extends Homey.App {
     }
     if (id === 'cycle') {
       p.colors = parsePalette(args.palette);
-      if (p.colors.length === 0) throw new Error('Geen geldige kleuren gevonden in de lijst');
+      if (p.colors.length === 0) throw new Error(this.homey.__('err.noColors'));
     }
     return p;
   }
@@ -157,7 +157,7 @@ class LightEffectsApp extends Homey.App {
 
     const allLights = devices.filter(LightEffectsApp.isLight);
     results.push({
-      id: 'all', type: 'all', name: '💡 Alle lampen', description: `${allLights.length} lampen`,
+      id: 'all', type: 'all', name: this.homey.__('ac.all'), description: this.homey.__('ac.allDesc', { n: allLights.length }),
     });
 
     for (const z of zones) {
@@ -165,7 +165,7 @@ class LightEffectsApp extends Homey.App {
       const n = allLights.filter((d) => ids.has(d.zone)).length;
       if (n === 0) continue;
       results.push({
-        id: `zone:${z.id}`, type: 'zone', zoneId: z.id, name: `🏠 Zone: ${z.name}`, description: `${n} lamp(en)`,
+        id: `zone:${z.id}`, type: 'zone', zoneId: z.id, name: this.homey.__('ac.zone', { name: z.name }), description: this.homey.__('ac.zoneDesc', { n }),
       });
     }
 
@@ -174,7 +174,7 @@ class LightEffectsApp extends Homey.App {
       .sort((a, b) => a.name.localeCompare(b.name))
       .forEach((d) => {
         const caps = d.capabilities || [];
-        const kind = caps.includes('light_hue') ? 'kleur' : caps.includes('dim') ? 'dimbaar' : 'aan/uit';
+        const kind = this.homey.__(caps.includes('light_hue') ? 'ac.color' : caps.includes('dim') ? 'ac.dim' : 'ac.onoff');
         results.push({
           id: `device:${d.id}`, type: 'device', deviceId: d.id, name: d.name, description: `${zoneName(d.zone)} · ${kind}`,
         });
@@ -186,12 +186,12 @@ class LightEffectsApp extends Homey.App {
 
   /** Returns fresh homey-api device objects for a target chosen in a flow card. */
   async resolveTarget(target) {
-    if (!target) throw new Error('Kies een lamp of zone');
+    if (!target) throw new Error(this.homey.__('err.noTarget'));
     const devices = Object.values(await this.api.devices.getDevices());
     let list = [];
     if (target.type === 'device') {
       list = devices.filter((d) => d.id === target.deviceId);
-      if (list.length === 0) throw new Error(`Lamp "${target.name}" bestaat niet meer`);
+      if (list.length === 0) throw new Error(this.homey.__('err.deviceGone', { name: target.name }));
     } else if (target.type === 'zone') {
       const zones = await this.getZoneTree();
       const ids = this.zoneAndChildren(zones, target.zoneId);

@@ -1,6 +1,6 @@
 {
   "name": "homey_christmas",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Licht Effecten voor Homey Pro",
   "main": "app.js",
   "private": true,

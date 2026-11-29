@@ -1,1 +1,56 @@
-{}
+{
+  "started": "Licht Effecten is gestart",
+  "err": {
+    "noColors": "Geen geldige kleuren gevonden in de lijst",
+    "noTarget": "Kies een lamp of zone",
+    "deviceGone": "Lamp \"__name__\" bestaat niet meer",
+    "noLights": "Geen lampen gevonden voor dit doel",
+    "unknownEffect": "Onbekend effect: __name__"
+  },
+  "ac": {
+    "all": "💡 Alle lampen",
+    "allDesc": "__n__ lampen",
+    "zone": "🏠 Zone: __name__",
+    "zoneDesc": "__n__ lamp(en)",
+    "color": "kleur",
+    "dim": "dimbaar",
+    "onoff": "aan/uit"
+  },
+  "log": {
+    "start": "__effect__ gestart (#__id__) op __n__ lamp(en)",
+    "stopped": "__effect__ gestopt (#__id__)",
+    "crashed": "Effect __effect__ #__id__ gecrasht:",
+    "failed": "[__name__] __cap__=__value__ mislukt: __error__",
+    "takenOut": "[__name__] reageert niet goed — lamp uit het effect gehaald",
+    "stillOn": "[__name__] nog steeds __state__, opnieuw sturen (poging __attempt__)",
+    "verifyFailed": "Controle van __id__ mislukt: __error__",
+    "externalOff": "[__name__] werd op een andere manier uitgezet — effect voor deze lamp gestopt",
+    "watchUnavailable": "Opvolgen van __id__ niet beschikbaar: __error__",
+    "on": "aan",
+    "off": "uit"
+  },
+  "settings": {
+    "title": "Licht Effecten",
+    "subtitle": "Instellingen en lopende effecten",
+    "fading": "Faden",
+    "fadeMode": "Manier van faden",
+    "fadeNative": "Lamp faded zelf (aanbevolen, minder verkeer)",
+    "fadeSteps": "In stappen vanuit Homey",
+    "fadeHint": "Springen je lampen in één keer naar fel/donker in plaats van te faden? Kies dan \"In stappen\".",
+    "stepInterval": "Tijd per stap (ms, alleen bij \"In stappen\")",
+    "reliability": "Betrouwbaarheid",
+    "minGap": "Minimale pauze tussen commando's per lamp (ms)",
+    "minGapHint": "Verhoog dit (bv. 1000) als lampen onbereikbaar worden.",
+    "stagger": "Spreiding tussen lampen (ms, 0 = uit)",
+    "staggerHint": "Commando's naar verschillende lampen gaan na elkaar in plaats van tegelijk. Een zone licht daardoor als een golf op. Bij veel lampen of problemen: 300–500.",
+    "verifyOff": "Na uitzetten controleren of de lamp echt uit is (en zo niet opnieuw sturen)",
+    "externalOffStops": "Effect stoppen als de lamp op een andere manier wordt uitgezet",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "running": "Lopende effecten",
+    "none": "Er loopt nu geen effect.",
+    "stopAll": "Alles stoppen en uitzetten",
+    "log": "Logboek (laatste meldingen)",
+    "logEmpty": "Nog geen meldingen."
+  }
+}

@@ -1,1 +1,56 @@
-{}
+{
+  "started": "Light Effects started",
+  "err": {
+    "noColors": "No valid colours found in the list",
+    "noTarget": "Choose a light or zone",
+    "deviceGone": "Light \"__name__\" no longer exists",
+    "noLights": "No lights found for this target",
+    "unknownEffect": "Unknown effect: __name__"
+  },
+  "ac": {
+    "all": "💡 All lights",
+    "allDesc": "__n__ lights",
+    "zone": "🏠 Zone: __name__",
+    "zoneDesc": "__n__ light(s)",
+    "color": "colour",
+    "dim": "dimmable",
+    "onoff": "on/off"
+  },
+  "log": {
+    "start": "Started __effect__ (#__id__) on __n__ light(s)",
+    "stopped": "Stopped __effect__ (#__id__)",
+    "crashed": "Effect __effect__ #__id__ crashed:",
+    "failed": "[__name__] __cap__=__value__ failed: __error__",
+    "takenOut": "[__name__] is not responding well — taken out of the effect",
+    "stillOn": "[__name__] still __state__, resending (attempt __attempt__)",
+    "verifyFailed": "Checking __id__ failed: __error__",
+    "externalOff": "[__name__] was switched off another way — effect stopped for this light",
+    "watchUnavailable": "Monitoring __id__ not available: __error__",
+    "on": "on",
+    "off": "off"
+  },
+  "settings": {
+    "title": "Light Effects",
+    "subtitle": "Settings and running effects",
+    "fading": "Fading",
+    "fadeMode": "Fade method",
+    "fadeNative": "Light fades by itself (recommended, less traffic)",
+    "fadeSteps": "In steps from Homey",
+    "fadeHint": "Do your lights jump to bright/dark at once instead of fading? Choose \"In steps\".",
+    "stepInterval": "Time per step (ms, only for \"In steps\")",
+    "reliability": "Reliability",
+    "minGap": "Minimum pause between commands per light (ms)",
+    "minGapHint": "Increase this (e.g. 1000) if lights become unreachable.",
+    "stagger": "Spread between lights (ms, 0 = off)",
+    "staggerHint": "Commands to different lights are sent one after another instead of at the same time, so a zone lights up like a wave. With many lights or problems: 300–500.",
+    "verifyOff": "After switching off, check that the light really is off (and resend if not)",
+    "externalOffStops": "Stop the effect when the light is switched off another way",
+    "save": "Save",
+    "saved": "Saved",
+    "running": "Running effects",
+    "none": "No effect is running.",
+    "stopAll": "Stop everything and turn off",
+    "log": "Log (latest messages)",
+    "logEmpty": "No messages yet."
+  }
+}
