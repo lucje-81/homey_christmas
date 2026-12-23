@@ -50,7 +50,9 @@ This is a custom app, so you install it from your computer onto your **Homey Pro
 
 **And…** — *An effect is / is not running on [light/zone]*
 
-As a target you pick a single light (or smart plug), a zone (including sub-zones) or *All lights*.
+As a target you pick a single light (or smart plug), a **Homey device group**, a zone (including sub-zones),
+a zone with **colour lights only**, or *All lights*. A group is split into its separate lights (sorted by name),
+so *lights alternating* also works for groups. The log shows which lights were found in the group.
 Colour names work in English and Dutch (`red`/`rood`, `green`/`groen`, `warm white`/`warm wit`, …).
 
 ### Example: outdoor Christmas lights
@@ -144,7 +146,9 @@ Dit is een eigen app, dus je installeert hem vanaf je computer op je **Homey Pro
 
 **En…** — *Er loopt een/geen effect op [lamp/zone]*
 
-Als doel kies je een losse lamp (of slimme stekker), een zone (met subzones) of *Alle lampen*.
+Als doel kies je een losse lamp (of slimme stekker), een **Homey-apparaatgroep**, een zone (met subzones),
+een zone met **alleen kleurlampen**, of *Alle lampen*. Een groep wordt opgesplitst in de afzonderlijke lampen
+(gesorteerd op naam), zodat *om-en-om* ook bij groepen werkt. In het logboek zie je welke lampen in de groep gevonden zijn.
 Kleurnamen werken in het Nederlands en Engels (`rood`/`red`, `groen`/`green`, `warm wit`/`warm white`, …).
 
 ### Voorbeeld: kerstverlichting buiten

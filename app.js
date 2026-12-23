@@ -117,7 +117,18 @@ class LightEffectsApp extends Homey.App {
 
   // ---------- devices & zones ----------
 
+  /** Homey Device Group (built-in) or a group from the <group> app. */
+  static isGroup(d) {
+    const uri = String(d.driverId || d.driverUri || '');
+    return uri.includes('virtualdrivergroup') || uri.includes('com.swttt.devicegroups');
+  }
+
+  static hasColor(d) {
+    return (d.capabilities || []).includes('light_hue');
+  }
+
   static isLight(d) {
+    if (LightEffectsApp.isGroup(d)) return false; // its members are counted themselves
     const caps = d.capabilities || [];
     if (!caps.includes('onoff')) return false;
     return d.class === 'light' || d.virtualClass === 'light'
@@ -126,7 +137,49 @@ class LightEffectsApp extends Homey.App {
 
   static isSwitchable(d) {
     const caps = d.capabilities || [];
-    return caps.includes('onoff') && (LightEffectsApp.isLight(d) || d.class === 'socket');
+    if (!caps.includes('onoff')) return false;
+    return LightEffectsApp.isGroup(d) || LightEffectsApp.isLight(d) || d.class === 'socket';
+  }
+
+  /**
+   * Find the lamps inside a group. Homey does not offer a "get members" call, so look for
+   * device ids inside the group object (member list) and, failing that, for devices that
+   * refer to the group's id. Nested groups are expanded.
+   */
+  groupMembers(group, devices, seen = new Set()) {
+    seen.add(group.id);
+    const byId = new Map(devices.map((d) => [d.id, d]));
+    const found = [];
+    const add = (id) => { if (!found.includes(id) && !seen.has(id) && byId.has(id)) found.push(id); };
+
+    const scan = (o, depth) => {
+      if (o === null || o === undefined || depth > 8) return;
+      if (typeof o === 'string') { add(o); return; }
+      if (Array.isArray(o)) { o.forEach((x) => scan(x, depth + 1)); return; }
+      if (typeof o === 'object') {
+        for (const [k, v] of Object.entries(o)) {
+          if (k === 'capabilitiesObj' || k === 'id' || k === 'zone' || k === 'parent') continue;
+          scan(v, depth + 1);
+        }
+      }
+    };
+    scan(plain(group), 0);
+
+    // reverse lookup: members that mention the group (in addition to the list above)
+    devices
+      .filter((d) => d.id !== group.id && JSON.stringify(plain(d)).includes(group.id))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+      .forEach((d) => add(d.id));
+
+    // predictable order (by name, "Lamp 2" before "Lamp 10"): this decides who is "even" and "odd" in alternating mode
+    found.sort((a, b) => byId.get(a).name.localeCompare(byId.get(b).name, undefined, { numeric: true }));
+    const out = [];
+    for (const id of found) {
+      const d = byId.get(id);
+      if (LightEffectsApp.isGroup(d)) out.push(...this.groupMembers(d, devices, seen));
+      else if ((d.capabilities || []).includes('onoff')) out.push(d);
+    }
+    return out;
   }
 
   async getZoneTree() {
@@ -167,6 +220,17 @@ class LightEffectsApp extends Homey.App {
       results.push({
         id: `zone:${z.id}`, type: 'zone', zoneId: z.id, name: this.homey.__('ac.zone', { name: z.name }), description: this.homey.__('ac.zoneDesc', { n }),
       });
+      const nColor = allLights.filter((d) => ids.has(d.zone) && LightEffectsApp.hasColor(d)).length;
+      if (nColor > 0 && nColor < n) {
+        results.push({
+          id: `zonecolor:${z.id}`,
+          type: 'zone',
+          colorOnly: true,
+          zoneId: z.id,
+          name: this.homey.__('ac.zoneColor', { name: z.name }),
+          description: this.homey.__('ac.zoneColorDesc', { n: nColor }),
+        });
+      }
     }
 
     devices
@@ -174,7 +238,10 @@ class LightEffectsApp extends Homey.App {
       .sort((a, b) => a.name.localeCompare(b.name))
       .forEach((d) => {
         const caps = d.capabilities || [];
-        const kind = this.homey.__(caps.includes('light_hue') ? 'ac.color' : caps.includes('dim') ? 'ac.dim' : 'ac.onoff');
+        let kind = this.homey.__(caps.includes('light_hue') ? 'ac.color' : caps.includes('dim') ? 'ac.dim' : 'ac.onoff');
+        if (LightEffectsApp.isGroup(d)) {
+          kind = this.homey.__('ac.group', { n: this.groupMembers(d, devices).length });
+        }
         results.push({
           id: `device:${d.id}`, type: 'device', deviceId: d.id, name: d.name, description: `${zoneName(d.zone)} · ${kind}`,
         });
@@ -192,10 +259,24 @@ class LightEffectsApp extends Homey.App {
     if (target.type === 'device') {
       list = devices.filter((d) => d.id === target.deviceId);
       if (list.length === 0) throw new Error(this.homey.__('err.deviceGone', { name: target.name }));
+      const group = list[0];
+      if (LightEffectsApp.isGroup(group)) {
+        const members = this.groupMembers(group, devices);
+        if (members.length > 0) {
+          list = members;
+          this.log(this.homey.__('log.groupMembers', {
+            name: group.name, n: members.length, names: members.map((d) => d.name).join(', '),
+          }));
+        } else {
+          // members not found: control the group as one lamp (no alternating possible)
+          this.log(this.homey.__('log.groupNoMembers', { name: group.name }));
+        }
+      }
     } else if (target.type === 'zone') {
       const zones = await this.getZoneTree();
       const ids = this.zoneAndChildren(zones, target.zoneId);
-      list = devices.filter((d) => LightEffectsApp.isLight(d) && ids.has(d.zone));
+      list = devices.filter((d) => LightEffectsApp.isLight(d) && ids.has(d.zone)
+        && (!target.colorOnly || LightEffectsApp.hasColor(d)));
     } else {
       list = devices.filter(LightEffectsApp.isLight);
     }
@@ -203,6 +284,15 @@ class LightEffectsApp extends Homey.App {
     return list.filter((d) => d.available !== false);
   }
 
+}
+
+/** homey-api objects -> plain JSON, so their fields can be searched. */
+function plain(o) {
+  try {
+    return JSON.parse(JSON.stringify(o));
+  } catch (e) {
+    return {};
+  }
 }
 
 module.exports = LightEffectsApp;

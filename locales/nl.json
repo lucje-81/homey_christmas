@@ -14,7 +14,10 @@
     "zoneDesc": "__n__ lamp(en)",
     "color": "kleur",
     "dim": "dimbaar",
-    "onoff": "aan/uit"
+    "onoff": "aan/uit",
+    "group": "groep · __n__ lampen",
+    "zoneColor": "🎨 Zone: __name__ (alleen kleurlampen)",
+    "zoneColorDesc": "__n__ kleurlamp(en)"
   },
   "log": {
     "start": "__effect__ gestart (#__id__) op __n__ lamp(en)",
@@ -27,7 +30,9 @@
     "externalOff": "[__name__] werd op een andere manier uitgezet — effect voor deze lamp gestopt",
     "watchUnavailable": "Opvolgen van __id__ niet beschikbaar: __error__",
     "on": "aan",
-    "off": "uit"
+    "off": "uit",
+    "groupMembers": "Groep \"__name__\": __n__ lampen gevonden (__names__)",
+    "groupNoMembers": "Groep \"__name__\": lampen niet gevonden, de groep wordt als één lamp aangestuurd (om-en-om niet mogelijk). Kies dan een zone."
   },
   "settings": {
     "title": "Licht Effecten",

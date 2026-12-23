@@ -14,7 +14,10 @@
     "zoneDesc": "__n__ light(s)",
     "color": "colour",
     "dim": "dimmable",
-    "onoff": "on/off"
+    "onoff": "on/off",
+    "group": "group · __n__ lights",
+    "zoneColor": "🎨 Zone: __name__ (colour lights only)",
+    "zoneColorDesc": "__n__ colour light(s)"
   },
   "log": {
     "start": "Started __effect__ (#__id__) on __n__ light(s)",
@@ -27,7 +30,9 @@
     "externalOff": "[__name__] was switched off another way — effect stopped for this light",
     "watchUnavailable": "Monitoring __id__ not available: __error__",
     "on": "on",
-    "off": "off"
+    "off": "off",
+    "groupMembers": "Group \"__name__\": __n__ lights found (__names__)",
+    "groupNoMembers": "Group \"__name__\": could not find its lights, controlling it as one light (alternating not possible). Pick a zone instead."
   },
   "settings": {
     "title": "Light Effects",
