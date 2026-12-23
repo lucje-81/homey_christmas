@@ -1,6 +1,6 @@
 {
   "id": "com.lichteffecten.homey",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": ">=8.0.0",
   "sdk": 3,
   "platforms": [
@@ -205,12 +205,12 @@
           "nl": "Door een reeks kleuren lopen"
         },
         "titleFormatted": {
-          "en": "Let [[target]] cycle through [[palette]] at [[dim]]: [[fade]] s transition, [[hold]] s hold, [[style]], [[mode]]",
-          "nl": "Laat [[target]] door [[palette]] lopen op [[dim]]: [[fade]] s overgang, [[hold]] s vasthouden, [[style]], [[mode]]"
+          "en": "Let [[target]] cycle through [[palette]] from [[min]] to [[dim]]: [[fade]] s transition, [[hold]] s hold, [[style]], [[mode]]",
+          "nl": "Laat [[target]] door [[palette]] lopen van [[min]] tot [[dim]]: [[fade]] s overgang, [[hold]] s vasthouden, [[style]], [[mode]]"
         },
         "hint": {
-          "en": "Colours separated by commas, e.g. red, green, white, gold or #FF0000, #00FF00.",
-          "nl": "Kleuren gescheiden door komma's, bv. rood, groen, wit, goud of #FF0000, #00FF00."
+          "en": "Colours separated by commas, e.g. red, green, white, gold or #FF0000, #00FF00. Via dark: lights dim to the minimum, change colour and brighten to the maximum. Directly: lights stay at the maximum.",
+          "nl": "Kleuren gescheiden door komma's, bv. rood, groen, wit, goud of #FF0000, #00FF00. Via donker: lampen dimmen tot het minimum, wisselen van kleur en lichten op tot het maximum. Rechtstreeks: lampen blijven op het maximum."
         },
         "args": [
           {
@@ -228,6 +228,16 @@
               "en": "red, green, white",
               "nl": "rood, groen, wit"
             }
+          },
+          {
+            "type": "range",
+            "name": "min",
+            "min": 0.01,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
           },
           {
             "type": "range",

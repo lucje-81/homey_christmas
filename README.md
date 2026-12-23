@@ -41,7 +41,7 @@ This is a custom app, so you install it from your computer onto your **Homey Pro
 |---|---|
 | Fade between two colours | Brighten → hold → dim → change colour while dark → repeat. With *lights alternating*, neighbouring lights get the opposite colour. |
 | Breathe | Slowly dim and brighten in one colour |
-| Cycle through colours | E.g. `red, green, white, gold` or `#FF0000, #00FF00`. Transition *via dark* or *directly* |
+| Cycle through colours | E.g. `red, green, white, gold` or `#FF0000, #00FF00`, with a minimum and maximum brightness. Transition *via dark* or *directly* |
 | Blink | N times (0 = endless), then restore, turn off or leave on |
 | Random colours | A new colour every X seconds, per light or all the same |
 | Set colour | Stops a running effect and sets a fixed colour |
@@ -137,7 +137,7 @@ Dit is een eigen app, dus je installeert hem vanaf je computer op je **Homey Pro
 |---|---|
 | Zacht wisselen tussen twee kleuren | Oplichten → vasthouden → dimmen → kleur wisselen in het donker → opnieuw. Met *om-en-om* krijgen naburige lampen de tegengestelde kleur. |
 | Ademen | Langzaam dimmen en oplichten in één kleur |
-| Door een reeks kleuren lopen | Bv. `rood, groen, wit, goud` of `#FF0000, #00FF00`. *Via donker* of *rechtstreeks* overvloeien |
+| Door een reeks kleuren lopen | Bv. `rood, groen, wit, goud` of `#FF0000, #00FF00`, met een minimale en maximale helderheid. *Via donker* of *rechtstreeks* overvloeien |
 | Knipperen | N keer (0 = eindeloos), daarna herstellen, uitzetten of aan laten |
 | Willekeurige kleuren | Elke X seconden een nieuwe kleur, per lamp of allemaal gelijk |
 | Kleur instellen | Stopt een lopend effect en zet een vaste kleur |
