@@ -5,7 +5,8 @@
     "noTarget": "Choose a light or zone",
     "deviceGone": "Light \"__name__\" no longer exists",
     "noLights": "No lights found for this target",
-    "unknownEffect": "Unknown effect: __name__"
+    "unknownEffect": "Unknown effect: __name__",
+    "timeout": "no answer within __s__ s"
   },
   "ac": {
     "all": "💡 All lights",

@@ -5,7 +5,8 @@
     "noTarget": "Kies een lamp of zone",
     "deviceGone": "Lamp \"__name__\" bestaat niet meer",
     "noLights": "Geen lampen gevonden voor dit doel",
-    "unknownEffect": "Onbekend effect: __name__"
+    "unknownEffect": "Onbekend effect: __name__",
+    "timeout": "geen antwoord binnen __s__ s"
   },
   "ac": {
     "all": "💡 Alle lampen",

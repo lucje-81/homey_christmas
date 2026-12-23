@@ -22,7 +22,7 @@ class LightEffectsApp extends Homey.App {
         const devices = await this.resolveTarget(args.target);
         const params = this.buildParams(id, args);
         const after = id === 'blink' ? args.after : 'restore';
-        await this.manager.start(id, devices, params, after);
+        await this.manager.start(id, devices, params, after, args.target && args.target.name);
         return true;
       });
     }
