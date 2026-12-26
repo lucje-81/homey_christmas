@@ -33,7 +33,8 @@
     "on": "on",
     "off": "off",
     "groupMembers": "Group \"__name__\": __n__ lights found (__names__)",
-    "groupNoMembers": "Group \"__name__\": could not find its lights, controlling it as one light (alternating not possible). Pick a zone instead."
+    "groupNoMembers": "Group \"__name__\": could not find its lights, controlling it as one light (alternating not possible). Pick a zone instead.",
+    "paused": "[__name__] is not responding well — lamp paused for __s__ s, then it rejoins"
   },
   "settings": {
     "title": "Light Effects",

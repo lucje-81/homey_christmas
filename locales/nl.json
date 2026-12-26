@@ -33,7 +33,8 @@
     "on": "aan",
     "off": "uit",
     "groupMembers": "Groep \"__name__\": __n__ lampen gevonden (__names__)",
-    "groupNoMembers": "Groep \"__name__\": lampen niet gevonden, de groep wordt als één lamp aangestuurd (om-en-om niet mogelijk). Kies dan een zone."
+    "groupNoMembers": "Groep \"__name__\": lampen niet gevonden, de groep wordt als één lamp aangestuurd (om-en-om niet mogelijk). Kies dan een zone.",
+    "paused": "[__name__] reageert niet goed — lamp __s__ s gepauzeerd, daarna doet ze weer mee"
   },
   "settings": {
     "title": "Licht Effecten",
